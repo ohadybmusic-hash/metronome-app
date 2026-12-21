@@ -1,27 +1,33 @@
-import { canAccessRoyzivGsbSheetLibrary } from './royzivgsbAccess.js'
+import { canAccessRoyzivGsbSheetLibrary, canUsePrivatePracticeLog } from './royzivgsbAccess.js'
 
 /**
- * Top-level folders inside Sheet library. Each has its own `pathPrefix` under `public/practice-pdfs/`.
+ * Top-level folders inside Sheet library. Each `pathPrefix` maps to a folder in the private
+ * Storage bucket `practice-pdfs-private` (resolved to signed URLs, never served from public/).
  * Add new roots as siblings (new objects in this array), not nested under ROYZIVGSB.
  *
  * @typedef {{ title: string, items: { title: string, file: string }[] }} PracticePdfSection
- * @typedef {{ id: string, label: string, pathPrefix: string, canAccess: (email: string) => boolean, sections: PracticePdfSection[] }} PracticePdfLibraryRoot
+ * @typedef {{ id: string, label: string, pathPrefix: string, canAccess: (ctx: { email: string, isAdmin: boolean }) => boolean, sections: PracticePdfSection[] }} PracticePdfLibraryRoot
  */
 
 /**
- * Libraries visible to this email (same gating as the Sheet library UI).
+ * Libraries visible to this user (same gating as the Sheet library UI).
  * @param {string | null | undefined} email
+ * @param {boolean} [isAdmin]
  * @returns {PracticePdfLibraryRoot[]}
  */
-export function getVisiblePracticePdfLibraries(email) {
+export function getVisiblePracticePdfLibraries(email, isAdmin = false) {
   const e = String(email ?? '').trim()
   if (!e) return []
-  return PRACTICE_PDF_LIBRARIES.filter((lib) => lib.canAccess(e))
+  return PRACTICE_PDF_LIBRARIES.filter((lib) => lib.canAccess({ email: e, isAdmin: Boolean(isAdmin) }))
 }
 
-/** @param {string | null | undefined} email */
+/**
+ * Whether the private practice log is enabled for this email.
+ * (Kept under its old name for existing callers; no longer tied to PDF access.)
+ * @param {string | null | undefined} email
+ */
 export function userHasVisiblePracticeSheetLibrary(email) {
-  return getVisiblePracticePdfLibraries(email).length > 0
+  return canUsePrivatePracticeLog(email)
 }
 
 /**

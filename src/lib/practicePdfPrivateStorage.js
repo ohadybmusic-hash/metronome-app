@@ -4,10 +4,11 @@ import { supabase } from './supabaseClient.js'
  * Private practice-PDF storage bucket.
  *
  * Two layouts coexist inside the bucket:
- *   - `royzivgsb/<filename>`    curated, admin-uploaded, read-gated by `allowed_pdf_users`
+ *   - `royzivgsb/<filename>`    curated course PDFs, admin-only read and write
  *   - `<auth.uid()>/<filename>` per-user uploads, full CRUD for the owner
  *
- * RLS is defined in supabase/practice_pdfs_private_bucket.sql + per_user_pdf_uploads.sql.
+ * RLS is defined in supabase/practice_pdfs_private_bucket.sql + per_user_pdf_uploads.sql
+ * + royzivgsb_admin_only.sql (latest).
  */
 const PRIVATE_BUCKET = 'practice-pdfs-private'
 

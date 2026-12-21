@@ -57,7 +57,7 @@ export default function PracticePdfLibrary({
   visibleLibraries: visibleLibrariesProp,
   visualLayout,
 } = {}) {
-  const { user } = useAuth()
+  const { user, isAdmin } = useAuth()
   const [previewUrl, setPreviewUrl] = useState(/** @type {string | null} */ (null))
   const ob = practiceObsidianChrome(visualLayout)
 
@@ -68,8 +68,8 @@ export default function PracticePdfLibrary({
   const visibleLibraries = useMemo(() => {
     if (visibleLibrariesProp?.length) return visibleLibrariesProp
     if (isLocalhostPreview) return PRACTICE_PDF_LIBRARIES
-    return getVisiblePracticePdfLibraries(user?.email)
-  }, [visibleLibrariesProp, isLocalhostPreview, user?.email])
+    return getVisiblePracticePdfLibraries(user?.email, isAdmin)
+  }, [visibleLibrariesProp, isLocalhostPreview, user?.email, isAdmin])
 
   // Signed-out (and not on localhost) → no Sheet library at all.
   if (!user?.email && !isLocalhostPreview) {

@@ -33,7 +33,7 @@ import PracticeLogTableDesktop from './exerciseProgress/PracticeLogTableDesktop.
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 export default function ExerciseProgress({ met, userId, exerciseRemote, exerciseProgressRef, visualLayout }) {
-  const { user } = useAuth()
+  const { user, isAdmin } = useAuth()
   const ob = visualLayout === 'obsidian'
   const sw = visualLayout === 'synthwave'
   const pOb = practiceObsidianChrome(visualLayout)
@@ -44,8 +44,8 @@ export default function ExerciseProgress({ met, userId, exerciseRemote, exercise
   const practiceLogEnabled = isLocalhostPreview || userHasVisiblePracticeSheetLibrary(user?.email)
   const visibleLibs = useMemo(() => {
     if (isLocalhostPreview) return PRACTICE_PDF_LIBRARIES
-    return getVisiblePracticePdfLibraries(user?.email)
-  }, [isLocalhostPreview, user?.email])
+    return getVisiblePracticePdfLibraries(user?.email, isAdmin)
+  }, [isLocalhostPreview, user?.email, isAdmin])
   const presetExerciseNames = useMemo(
     () => (practiceLogEnabled ? listLibraryExerciseTitlesInOrder(visibleLibs) : null),
     [practiceLogEnabled, visibleLibs],

@@ -12,6 +12,8 @@ SQL files in this folder are meant to be run **in order** via the Supabase SQL E
 6. **`practice_pdfs_private_bucket.sql`** — moves ROYZIVGSB course PDFs from `public/practice-pdfs/` into a private Storage bucket, gated by RLS.
 7. **`per_user_pdf_uploads.sql`** — extends the bucket's RLS so every signed-in user has read+write access to their own folder (`<user_id>/...`). Powers the "My sheets" upload UI.
 
+8. **`royzivgsb_admin_only.sql`** — course PDFs (`royzivgsb/`) readable by admin accounts only.
+
 ## After running `practice_pdfs_private_bucket.sql`
 
 The bucket is empty. Upload the existing PDFs into it before the client tries to use them:
