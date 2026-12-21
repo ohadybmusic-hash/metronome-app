@@ -19,11 +19,6 @@ After adding or renaming files, run `npm run build` (or let Vercel rebuild on de
 
 ROY ZIV GSB (course tabs)
 -------------------------
-PDFs for the "ROY ZIV GSB" sheet library live in:
-
-  practice-pdfs/royzivgsb/
-
-The Sheet library UI nests this as a main folder "ROYZIVGSB" with section subfolders inside.
-Add other top-level bundles as new entries (siblings) in:
-
-  src/lib/practicePdfCategories.js
+Not stored here. The course PDFs live only in the private Supabase Storage bucket
+`practice-pdfs-private` under `royzivgsb/`, readable by admin accounts only
+(see supabase/royzivgsb_admin_only.sql). Upload with scripts/upload-practice-pdfs.mjs.

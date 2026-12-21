@@ -1,17 +1,19 @@
 /**
- * One-off: bulk-upload PDFs from public/practice-pdfs/royzivgsb/ into the
- * private Supabase Storage bucket `practice-pdfs-private`.
+ * One-off: bulk-upload the course PDFs into the private Supabase Storage bucket
+ * `practice-pdfs-private`. The PDFs are no longer kept in public/ (they would be
+ * downloadable by anyone), so pass the local folder that holds `royzivgsb/`.
  *
  * Requires SUPABASE_SERVICE_ROLE_KEY in the environment (do NOT commit it).
  * The service role is required to write to a private bucket on behalf of admins.
  *
  * Usage:
- *   SUPABASE_SERVICE_ROLE_KEY=<key> node scripts/upload-practice-pdfs.mjs
+ *   SUPABASE_SERVICE_ROLE_KEY=<key> node scripts/upload-practice-pdfs.mjs <folder-containing-royzivgsb>
+ * (Defaults to public/practice-pdfs for old checkouts that still have the files there.)
  *
  * Idempotent: existing files are upserted, so re-runs are safe.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { dirname, join, relative } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createClient } from '@supabase/supabase-js'
 
@@ -55,7 +57,9 @@ if (!SERVICE_ROLE_KEY) {
 }
 
 const BUCKET = 'practice-pdfs-private'
-const ROOT = join(__dirname, '..', 'public', 'practice-pdfs')
+const ROOT = process.argv[2]
+  ? resolve(process.argv[2])
+  : join(__dirname, '..', 'public', 'practice-pdfs')
 
 function walk(dir) {
   /** @type {string[]} */

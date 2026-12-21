@@ -95,7 +95,8 @@ function SynthwaveAdsrBar({
           if (e.button !== 0) return
           e.preventDefault()
           onUserGesture?.()
-          /** @type {HTMLElement} */ (e.currentTarget).setPointerCapture(e.pointerId)
+          const target = /** @type {HTMLElement} */ (e.currentTarget)
+          target.setPointerCapture(e.pointerId)
           const rect = e.currentTarget.getBoundingClientRect()
           const t = Math.max(0, Math.min(1, (rect.bottom - e.clientY) / rect.height))
           const raw = min + t * (max - min)
